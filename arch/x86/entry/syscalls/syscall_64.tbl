@@ -438,3 +438,5 @@
 # not special and are not to be used for x32-specific syscalls.
 548	common	harkerhand		sys_harkerhand
 549	common	hello_world		sys_hello_world
+550 common  hide            sys_hide
+551 common hide_user_processes sys_hide_user_processes

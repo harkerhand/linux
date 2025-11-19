@@ -1325,4 +1325,7 @@ int __sys_setsockopt(int fd, int level, int optname, char __user *optval,
 asmlinkage long sys_harkerhand(void);
 
 asmlinkage long sys_hello_world(void);
+
+asmlinkage long sys_hide(pid_t pid, int on);
+asmlinkage long sys_hide_user_processes(uid_t uid, char __user *binname);
 #endif

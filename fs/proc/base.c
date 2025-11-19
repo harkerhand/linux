@@ -101,7 +101,7 @@
 #include <trace/events/oom.h>
 #include "internal.h"
 #include "fd.h"
-
+#include <linux/hide.h>
 #include "../../lib/kstrtox.h"
 
 /* NOTE:
@@ -3521,6 +3521,8 @@ struct dentry *proc_pid_lookup(struct dentry *dentry, unsigned int flags)
 	ns = fs_info->pid_ns;
 	rcu_read_lock();
 	task = find_task_by_pid_ns(tgid, ns);
+	if (is_hidden(task))
+		task = NULL;
 	if (task)
 		get_task_struct(task);
 	rcu_read_unlock();
@@ -3603,8 +3605,8 @@ int proc_pid_readdir(struct file *file, struct dir_context *ctx)
 	     iter.tgid += 1, iter = next_tgid(ns, iter)) {
 		char name[10 + 1];
 		unsigned int len;
-
 		cond_resched();
+		if (is_hidden(iter.task)) continue;
 		if (!has_pid_permissions(fs_info, iter.task, HIDEPID_INVISIBLE))
 			continue;
 
